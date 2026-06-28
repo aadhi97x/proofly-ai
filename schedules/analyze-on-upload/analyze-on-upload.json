@@ -1,0 +1,8 @@
+{
+  "name": "analyze-on-upload",
+  "schedule_type": "DATASTORE",
+  "config": { "table_name": "submissions", "operations": ["INSERT"] },
+  "agent_name": "forensics-agent",
+  "is_active": true,
+  "visibility": "POD"
+}

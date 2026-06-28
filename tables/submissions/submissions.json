@@ -1,0 +1,23 @@
+{
+  "name": "submissions",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "visibility": "POD",
+  "columns": [
+    { "name": "file_name", "type": "TEXT", "required": true, "max_length": 300 },
+    { "name": "file_path", "type": "FILE_PATH", "required": true, "max_length": 700 },
+    { "name": "media_type", "type": "ENUM", "required": true,
+      "options": ["image", "audio", "video"] },
+    { "name": "submitted_by_name", "type": "TEXT", "max_length": 200 },
+    { "name": "source_note", "type": "TEXT", "description": "Where/who this file came from, per the submitter" },
+    { "name": "status", "type": "ENUM", "required": true, "default": "new",
+      "options": ["new", "analyzing", "complete", "error"] },
+    { "name": "verdict", "type": "ENUM",
+      "options": ["authentic", "suspicious", "likely_tampered", "inconclusive"] },
+    { "name": "confidence", "type": "FLOAT", "description": "0-1 confidence in the verdict" },
+    { "name": "explanation", "type": "TEXT", "description": "Plain-language summary of the analysis" },
+    { "name": "red_flags", "type": "JSON", "description": "Array of specific signals found, if any" },
+    { "name": "reviewer_notes", "type": "TEXT" }
+  ],
+  "config": {}
+}

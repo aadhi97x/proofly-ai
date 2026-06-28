@@ -1,0 +1,5 @@
+{
+  "name": "proofly-ai",
+  "description": "AI media authenticity verification for journalists — upload an image, audio, or video file and get an automated tamper/deepfake-risk assessment with confidence and red flags.",
+  "format_version": 1
+}

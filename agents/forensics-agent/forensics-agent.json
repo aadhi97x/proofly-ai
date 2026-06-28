@@ -1,0 +1,24 @@
+{
+  "name": "forensics-agent",
+  "description": "Analyzes an uploaded image, audio, or video file for signs of tampering, manipulation, or AI generation and writes a verdict back to the submissions table.",
+  "instruction": { "$file": "instruction.md" },
+  "toolsets": ["POD", "WORKSPACE_CLI"],
+  "visibility": "POD",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "record_id": { "type": "string" },
+      "verdict": { "type": "string", "enum": ["authentic", "suspicious", "likely_tampered", "inconclusive"] },
+      "confidence": { "type": "number" },
+      "explanation": { "type": "string" },
+      "red_flags": { "type": "array", "items": { "type": "string" } }
+    },
+    "required": ["record_id", "verdict", "confidence", "explanation"]
+  },
+  "permissions": { "grants": [
+    { "resource_type": "datastore_table", "resource_name": "submissions",
+      "permission_ids": ["datastore.table.read", "datastore.record.read", "datastore.record.write"] },
+    { "resource_type": "folder", "resource_name": "/inbox",
+      "permission_ids": ["folder.read"] }
+  ] }
+}
